@@ -1,4 +1,4 @@
-require("jowe.netrw")
+require("jowe.tree")
 require("jowe.remap")
 require("jowe.packer")
 
@@ -18,3 +18,7 @@ vim.opt.expandtab = true -- tab is replaced with spaces
 -- Line Numbers for navigation
 vim.opt.number = true
 vim.opt.relativenumber = true
+
+-- Better clipboard support
+vim.opt.clipboard = "unnamedplus"
+

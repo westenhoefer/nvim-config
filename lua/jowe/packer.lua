@@ -43,4 +43,15 @@ return require('packer').startup(function(use)
     
     -- Snippets
     use('L3MON4D3/LuaSnip')
+
+    -- Integration with tmux
+    use('christoomey/vim-tmux-navigator')
+
+    -- File-management (Tree)
+    use {
+        'nvim-tree/nvim-tree.lua',
+        requires = {
+            'nvim-tree/nvim-web-devicons',
+        }
+    }
 end)
