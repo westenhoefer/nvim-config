@@ -1,0 +1,4 @@
+# Local verification artifacts, not configuration.
+.test/
+# Packer's generated, machine-specific loader must not return.
+plugin/packer_compiled.lua

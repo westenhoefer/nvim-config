@@ -1,0 +1,138 @@
+*jowe-config*                  PERSONAL NEOVIM CONFIGURATION
+
+Open this guide: :ConfigHelp, :ExplainConfig, or <Space>?
+Search this guide with /text then Enter; n / N find next / previous.
+Follow a |help-link| with Ctrl-]; Ctrl-o goes back. Close help with :q.
+In Neovim, : runs commands; / searches text. There is no /help command.
+
+START HERE
+
+Press Esc to return to Normal mode. Keybindings below use Normal mode unless
+specified. <leader> is Space: <leader>pf means Space, then p, then f.
+<C-p> means Ctrl-p. Keys are case-sensitive.
+
+  i                 Enter Insert mode (type text)
+  Esc               Return to Normal mode; clear search highlighting
+  :w / <Space>w     Save the current file
+  :q                Close the window (refuses unsaved changes)
+  :wq               Save and close
+  :q!               Close, DISCARDING unsaved changes in this window
+  u / Ctrl-r        Undo / redo
+  /text / n / N     Search / next match / previous match
+  yy / p            Copy line / paste (system clipboard when available)
+  v                 Select text; y copies, d deletes
+  Ctrl-o / Ctrl-i   Jump back / forward
+  :Tutor            Interactive introduction to Neovim
+
+DISCOVER YOUR CONFIGURATION
+
+  <Space>?          Open this guide (:ConfigHelp / :ExplainConfig)
+  <Space>pk         Search currently active keybindings and descriptions
+  <Space>pc         Search available commands
+  <Space>ph         Search Neovim and plugin help topics
+  :verbose nmap gd  Inspect a mapping and where it was defined
+
+Buffer-local LSP bindings appear after a language server attaches. Search the
+keybindings picker from a source buffer to see those mappings.
+
+FILES AND SEARCH
+
+  <Space>e          Toggle file tree (:NvimTreeToggle)
+  <Space>pf         Find files under the current working directory
+  Ctrl-p           Find Git-tracked files (requires a Git repository)
+  <Space>ps         Prompt for text, then search the project
+  <Space>pg         Live project text search as you type (requires ripgrep)
+  <Space>pb         Switch between open buffers
+  :pwd / :cd path   Show / change the working directory used by search
+
+In Telescope: Ctrl-n / Ctrl-p select, Enter opens, Esc closes from Insert
+mode. In the file tree: Enter opens, a creates, r renames, d deletes (confirm
+carefully!), g? shows its full keymap. After opening a file, Ctrl-w h returns
+focus to the tree; Ctrl-w w cycles through windows. Git decorations are
+intentionally off.
+
+CODE AND DIAGNOSTICS
+
+These LSP actions require an attached language server:
+  gd / gD           Definition / declaration (if supported)
+  gr                Find references
+  K                 Hover documentation
+  <Space>rn         Rename symbol
+  <Space>ca         Code actions
+  <Space>f          Format buffer asynchronously, IF the server supports it
+
+Available independently of an attached server:
+  <Space>dd         Diagnostic details at cursor
+  <Space>dl         Put current-buffer diagnostics in the location list
+  [d / ]d          Previous / next diagnostic (Neovim defaults)
+  :copen / :cclose  Open / close quickfix results (e.g. references)
+  :lopen / :lclose  Open / close the diagnostic location list
+
+Servers: Python (Pyright), Go (gopls), Lua (lua_ls), JavaScript/TypeScript
+(ts_ls), Svelte. Project markers such as .git, pyproject.toml, go.mod and
+package.json affect which server attaches and where it searches.
+
+Formatting is NOT provided for every language: Pyright does not format Python.
+No standalone formatter, linter or format-on-save is configured.
+
+COMPLETION AND SNIPPETS (INSERT MODE)
+
+  Ctrl-Space        Request completion
+  Ctrl-n / Ctrl-p   Select next / previous completion
+  Enter             Accept a selected completion; otherwise insert newline
+  Ctrl-e            Dismiss completion menu
+  Ctrl-b / Ctrl-f   Scroll completion documentation
+  Ctrl-l / Ctrl-h   Next / previous active snippet placeholder
+
+Tab keeps its normal indentation behavior; it does NOT accept completion.
+Completion sources: language server, snippets, file paths and buffer words.
+LuaSnip expands server snippets; no additional snippet collection is bundled.
+Terminal applications may intercept Ctrl-Space; automatic completion still works.
+
+WINDOWS, BUFFERS AND TERMINAL
+
+  :vsplit / :split  Split vertically / horizontally
+  Ctrl-w h/j/k/l    Move between split windows
+  :bn / :bp        Next / previous buffer
+  :bd              Close current buffer (refuses unsaved changes)
+  :terminal        Open terminal
+  Ctrl-\ Ctrl-n     Leave terminal-input mode
+
+Inside tmux on Unix/WSL, Ctrl-h/j/k/l navigate Neovim splits and tmux panes;
+Ctrl-\ switches to the previous pane. This integration is off on Windows and
+outside tmux. System clipboard support in WSL requires a clipboard provider.
+
+MAINTENANCE AND TROUBLESHOOTING
+
+  :Lazy             Plugin manager (updates change lazy-lock.json)
+  :Lazy restore     Restore plugins to versions in lazy-lock.json
+  :Mason            Language-server installer/status
+  :LspInstall lua_ls  Retry installing the Lua server
+  :TSUpdate         Update already installed syntax parsers
+  :checkhealth      Check Neovim and plugin dependencies
+  :checkhealth vim.lsp  Inspect enabled servers and attached clients
+  :messages         Show startup errors and notifications
+  :lua print(vim.fn.stdpath('config'))  Show the configuration directory
+
+First startup downloads plugins; Mason installs missing servers and Treesitter
+compiles missing parsers asynchronously. Wait for those tasks to finish before
+quitting. Reopen the source buffer (or restart Neovim) after first installation
+to activate its parser. Network access, Node/npm, Go, tree-sitter CLI, a C
+compiler, tar and curl are needed for the configured tooling. See README.md.
+
+The Nord theme has transparent editor backgrounds. A Nerd Font is optional
+for file-tree icons. Four-space indentation and relative line numbers are on.
+
+Implementation:
+  init.lua                     Startup and minimum-version check
+  lua/jowe/options.lua         Editor options
+  lua/jowe/keymaps.lua         Basic and buffer-local LSP keybindings
+  lua/jowe/help.lua            Commands that open this guide
+  lua/jowe/lazy.lua            Plugin-manager bootstrap
+  lua/jowe/plugins/*.lua       Navigation, completion, LSP and Treesitter
+  lazy-lock.json              Pinned plugin revisions (commit after testing)
+  doc/jowe-config.txt         This guide; update when bindings change
+
+See also: |help| |quickref| |windows| |lsp| |diagnostic| |telescope.nvim|
+
+ vim:tw=78:ts=8:noet:ft=help:norl:
