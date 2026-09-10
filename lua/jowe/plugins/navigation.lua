@@ -30,7 +30,25 @@ return {
         "nvim-tree/nvim-tree.lua",
         lazy = false, -- Keep its commands available before the first keypress.
         dependencies = { "nvim-tree/nvim-web-devicons" },
-        opts = { git = { enable = false } },
+        opts = {
+            git = { enable = false },
+            filesystem_watchers = {
+                debounce_delay = 200,
+                ignore_dirs = {
+                    ".git",
+                    "node_modules",
+                    "dist",
+                    "build",
+                    "coverage",
+                    ".cache",
+                    ".next",
+                    ".turbo",
+                    "target",
+                    "__pycache__",
+                    ".pytest_cache",
+                },
+            },
+        },
         keys = {
             { "<leader>e", "<cmd>NvimTreeToggle<CR>", desc = "Toggle file tree" },
         },
